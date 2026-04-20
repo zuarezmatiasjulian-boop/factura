@@ -1,10 +1,10 @@
-<div class="fondo">
+<div [class]="claseFondo">
 <div class="factura">
   <div class="header">
     <div class="logo">
       <h1>ARCA</h1>
       <p>Factura Electrónica</p>
-      <p><strong>N*:</strong>0001-<input type="number"[(ngModel)]="miFactura.numero"></p>
+      <p><strong>N*:</strong>0001-<input type="number"[(ngModel)]="miFactura.fecha"></p>
       <p><strong>Fecha:</strong>{{miFactura.fecha|date}}<input type="date" [(ngModel)] = "miFactura.fecha" ></p>
      
     </div>
@@ -13,8 +13,8 @@
       FACTURA 
       <select  [(ngModel)]="miFactura.tipo">
       <option [value]="EtipoFactura.A">A</option>
-        <option [value]="EtipoFactura.B">B</option>
-          <option [value]="EtipoFactura.C">C</option>
+      <option [value]="EtipoFactura.B">B</option>
+      <option [value]="EtipoFactura.C">C</option>
       </select>      
     </div>
 
@@ -46,12 +46,13 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-         
-        </tr>
-        <tr>
-        </tr>
-      </tbody>
+  <tr *ngFor="let item of miFactura.items">
+    <td>{{item.cantidad}}</td>
+    <td>{{item.descripcion}}</td>
+    <td>{{item.precioUnitario}}</td>
+    <td>{{item.cantidad * item.precioUnitario}}</td>
+  </tr>
+</tbody>
     </table>
   </section>
 

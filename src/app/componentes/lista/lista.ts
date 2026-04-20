@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { Factura, tipoFactura } from '../../clases/factura';
+import { Factura, tipoFactura} from '../../clases/factura';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DetalleFactura } from '../../clases/detalle-factura';
 
 @Component({
   selector: 'app-lista',
@@ -13,8 +14,12 @@ export class Lista {
   public miFactura:Factura;
   public tipo:String="text";
   public EtipoFactura = tipoFactura;
+  public claseCuerpo: string ='cuerpo';
+ 
+
   constructor(){
     this.miFactura = new Factura(new Date(),1 ,tipoFactura.C,"Consumidor final");
+   
     }
   
   mostrarLetra(valor:tipoFactura):string{
@@ -22,33 +27,27 @@ export class Lista {
     }
 
   agregarDetalle(){
-    this.miFactura.neto += 3500;
+    //se usa PUSH para AGREGAR y un POP para SACAR
+    this.miFactura.items.push(<DetalleFactura>{cantidad:1,descripcion:'producto1',precioUnitario:2500});
+    //this.miFactura.neto += 3000;
+
     this.miFactura.calcularTota();
     }
 
   guardar(){
     console.info(this.miFactura);
   }
-
-  cambiarTipo(){
-   switch (this.tipo) {
-    case "text":
-      this.tipo= "color"
-      break;
-      case "color":
-      this.tipo= "date"
-      break;
-      case "date":
-      this.tipo= "button"
-      break;
-      case "button":
-      this.tipo= "checkbox"
-      break;
-   
+  get claseFondo(): string {
+  switch (this.miFactura.tipo) {
+    case tipoFactura.A:
+      return "fondo";
+    case tipoFactura.B:
+      return "fondo-dos";
+    case tipoFactura.C:
+      return "fondo-tres";
     default:
-      this.tipo= "text"
-      break;
-   }
+      return "fondo";
   }
-
+}
+  
 }

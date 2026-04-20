@@ -1,8 +1,8 @@
+import { elementAt } from "rxjs";
+import { DetalleFactura } from "./detalle-factura";
+
 export class Factura {
-    calcularTota() {
-      this.iva = this.neto * 0.21;
-      this.total = this.iva + this.neto;
-    }
+    
     public fecha:Date;
     public tipo:tipoFactura;
     public numero:number;
@@ -10,13 +10,25 @@ export class Factura {
     public total:number=0;
     public neto:number=0;
     public receptor:string;
+    public items:Array<DetalleFactura>;
 
     constructor(fecha:Date,numero:number,tipo:tipoFactura,receptor:string){
     this.fecha = fecha;
     this.numero = numero;
     this.tipo = tipo;
     this.receptor = receptor;
+    this.items = new Array<DetalleFactura>();
    }
+
+   calcularTota() {
+    //ciclo todo mi array y cada vez que lo ciclo = SE LE SUMA CANTIDAD X PRECIO
+      //metodo de array 
+      this.items.reduce((acum,item) => {return acum+(item.cantidad * item.precioUnitario); }, 0);
+    
+      //CALCULA EL IVA
+      this.iva = this.neto * 0.21;
+      this.total = this.iva + this.neto;
+    }
 }
 
 
@@ -24,5 +36,5 @@ export class Factura {
 export enum tipoFactura{
     A ='A',
     B ='B',
-    C='C'
+    C ='C'
 }
