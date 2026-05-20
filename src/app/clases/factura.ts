@@ -20,14 +20,16 @@ export class Factura {
     this.items = new Array<DetalleFactura>();
    }
 
-   calcularTota() {
+   calcularTotal() {
     //ciclo todo mi array y cada vez que lo ciclo = SE LE SUMA CANTIDAD X PRECIO
       //metodo de array 
-      this.items.reduce((acum,item) => {return acum+(item.cantidad * item.precioUnitario); }, 0);
+       this.neto = this.items.reduce((acum,item) => {return acum+(item.cantidad * item.precioUnitario); }, 0);
     
       //CALCULA EL IVA
       this.iva = this.neto * 0.21;
       this.total = this.iva + this.neto;
+
+      
     }
 }
 
